@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>وایرگارد گیمینگ | کالاف، پابجی و گیم‌های تحریمی</title>
+<meta name="description" content="فروش وایرگارد گیمینگ مخصوص کالاف دیوتی، پابجی و سایر بازی‌های تحریم‌شده با پینگ پایین و پایداری بالا">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lalezar&display=swap" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css" rel="stylesheet">
+<style>
+:root{
+  --sky:#00b7ff; --sky2:#5fd4ff; --blue:#1450ff; --navy:#0b2a9e; --ink:#06194f;
+  --bg:#e8f5ff; --card:#ffffff;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  font-family:Vazirmatn,Tahoma,"Segoe UI",sans-serif;
+  color:var(--ink);background:var(--bg);line-height:1.9;overflow-x:hidden;
+}
+/* پس‌زمینه زنده */
+body::before{
+  content:"";position:fixed;inset:0;z-index:-1;
+  background:
+   radial-gradient(600px 400px at 85% 10%,rgba(0,183,255,.38),transparent 70%),
+   radial-gradient(700px 500px at 10% 60%,rgba(20,80,255,.26),transparent 70%),
+   radial-gradient(500px 400px at 80% 90%,rgba(0,183,255,.4),transparent 70%);
+  animation:drift 14s ease-in-out infinite alternate;
+}
+@keyframes drift{to{transform:translate3d(-30px,20px,0) scale(1.06)}}
+@keyframes flow{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
+
+.wrap{width:min(1280px,94%);margin-inline:auto}
+
+/* هدر */
+header{
+  position:sticky;top:0;z-index:50;
+  background:rgba(255,255,255,.78);backdrop-filter:blur(14px);
+  border-bottom:1px solid rgba(37,99,235,.12);
+}
+.nav{display:flex;align-items:center;justify-content:space-between;height:70px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:900;font-size:1.25rem;color:var(--navy);text-decoration:none}
+.logo i{
+  width:40px;height:40px;border-radius:12px;display:grid;place-items:center;color:#fff;font-style:normal;
+  background:linear-gradient(135deg,var(--sky),var(--blue),var(--navy));background-size:300% 300%;animation:flow 6s ease infinite;
+  box-shadow:0 6px 18px rgba(37,99,235,.35)
+}
+nav{display:flex;gap:26px}
+nav a{color:var(--navy);text-decoration:none;font-weight:600;font-size:.95rem;transition:.2s}
+nav a:hover{color:var(--blue)}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  padding:12px 26px;border-radius:14px;border:0;cursor:pointer;
+  font-family:inherit;font-weight:800;font-size:1rem;color:#fff;text-decoration:none;
+  background:linear-gradient(110deg,var(--sky),var(--blue),var(--navy),var(--blue),var(--sky));
+  background-size:300% 100%;animation:flow 5s linear infinite;
+  box-shadow:0 10px 24px rgba(37,99,235,.32);transition:transform .2s, box-shadow .2s;
+}
+.btn:hover{transform:translateY(-3px);box-shadow:0 16px 30px rgba(37,99,235,.42)}
+.btn.ghost{background:#fff;color:var(--blue);box-shadow:inset 0 0 0 2px var(--sky);animation:none}
+
+/* هیرو */
+.hero{
+  margin-top:28px;border-radius:36px;position:relative;overflow:hidden;color:#fff;
+  padding:90px 50px 110px;text-align:center;
+  background:linear-gradient(120deg,#00b7ff,#1450ff,#0b2a9e,#00a2ff,#4fd0ff,#1450ff);
+  background-size:400% 400%;animation:flow 12s ease infinite;
+  box-shadow:0 30px 70px rgba(37,99,235,.35);
+}
+.hero::before,.hero::after{
+  content:"";position:absolute;border-radius:50%;filter:blur(2px);
+  background:radial-gradient(circle,rgba(255,255,255,.35),transparent 65%);
+  animation:float 9s ease-in-out infinite alternate;
+}
+.hero::before{width:420px;height:420px;top:-140px;right:-100px}
+.hero::after{width:340px;height:340px;bottom:-140px;left:-60px;animation-delay:-4s}
+@keyframes float{to{transform:translate(30px,25px) scale(1.12)}}
+.hero>*{position:relative;z-index:1}
+.badge{
+  display:inline-block;padding:6px 18px;border-radius:99px;font-size:.88rem;font-weight:700;
+  background:rgba(255,255,255,.2);border:1px solid rgba(255,255,255,.45);backdrop-filter:blur(6px);margin-bottom:22px
+}
+.hero h1{font-size:clamp(2rem,5vw,3.9rem);font-weight:900;line-height:1.5;text-shadow:0 6px 24px rgba(11,42,91,.35)}
+.hero h1 span{color:#e0f4ff}
+.hero p{max-width:760px;margin:18px auto 34px;font-size:1.12rem;opacity:.95}
+.hero .btns{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+.hero .btn{background:#fff;color:var(--blue);animation:none}
+.hero .btn.ghost{background:transparent;color:#fff;box-shadow:inset 0 0 0 2px rgba(255,255,255,.8)}
+.stats{
+  display:flex;justify-content:center;gap:16px;flex-wrap:wrap;margin-top:50px
+}
+.stats div{
+  min-width:170px;padding:14px 22px;border-radius:20px;
+  background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.4);backdrop-filter:blur(8px)
+}
+.stats b{display:block;font-size:1.6rem}
+.stats small{opacity:.9}
+
+/* گیم‌ها */
+.games{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin:-34px auto 0;position:relative;z-index:5;max-width:1000px}
+.games span{
+  padding:12px 24px;border-radius:99px;font-weight:800;background:#fff;color:var(--navy);
+  box-shadow:0 10px 26px rgba(37,99,235,.18);border:2px solid transparent;
+  background-image:linear-gradient(#fff,#fff),linear-gradient(110deg,var(--sky),var(--blue),var(--sky));
+  background-origin:border-box;background-clip:padding-box,border-box;
+}
+
+section{padding:90px 0 10px}
+.title{text-align:center;margin-bottom:60px}
+.title h2{
+  font-size:clamp(1.7rem,3.4vw,2.6rem);font-weight:900;display:inline-block;
+  background:linear-gradient(110deg,var(--sky),var(--blue),var(--navy),var(--blue),var(--sky));background-size:300% 100%;
+  -webkit-background-clip:text;background-clip:text;color:transparent;animation:flow 6s linear infinite
+}
+.title p{color:#46659c;margin-top:6px}
+
+/* پلن‌ها */
+.plans{display:grid;grid-template-columns:repeat(4,1fr);gap:46px 34px;padding:20px 12px}
+.plan{position:relative;padding:30px 28px 28px}
+.plan .dragon{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible;z-index:3}
+.body-out{fill:none;stroke:#06164a;stroke-width:30;vector-effect:non-scaling-stroke;stroke-linejoin:round;stroke-linecap:round}
+.body-main{fill:none;stroke:url(#gBody);stroke-width:24;vector-effect:non-scaling-stroke;stroke-linejoin:round;stroke-linecap:round}
+.body-belly{fill:none;stroke:#bdeaff;stroke-width:8;vector-effect:non-scaling-stroke;stroke-linecap:round;opacity:.55}
+.spike{fill:#06164a;stroke:#5fd4ff;stroke-width:1.5;stroke-linejoin:round}
+.body-scale{fill:none;stroke:#e0f7ff;stroke-width:5;stroke-linecap:round;stroke-dasharray:1 15;vector-effect:non-scaling-stroke;animation:crawl 3s linear infinite}
+.body-spine{display:none}
+@keyframes crawl{to{stroke-dashoffset:-140}}
+.head{position:absolute;top:-52px;right:-30px;width:150px;z-index:4;filter:drop-shadow(0 6px 8px rgba(30,58,138,.35));animation:nod 3s ease-in-out infinite;transform-origin:80% 80%}
+@keyframes nod{50%{transform:rotate(-5deg) translateY(-2px)}}
+.tail{position:absolute;bottom:-26px;left:-24px;width:72px;z-index:4;filter:drop-shadow(0 4px 6px rgba(30,58,138,.3));animation:wag 2.6s ease-in-out infinite;transform-origin:80% 20%}
+@keyframes wag{50%{transform:rotate(12deg)}}
+
+.card{
+  position:relative;z-index:2;height:100%;background:var(--card);border-radius:24px;padding:44px 24px 28px;text-align:center;
+  box-shadow:0 18px 44px rgba(20,80,255,.28),inset 0 0 0 3px rgba(0,183,255,.45);transition:transform .3s;
+  display:flex;flex-direction:column;
+}
+.plan:hover .card{transform:translateY(-6px)}
+.card::before{
+  content:"";position:absolute;inset:0;border-radius:24px;z-index:-1;
+  background:linear-gradient(160deg,#e3f6ff,#b8e6ff 55%,#8fc8ff)
+}
+.pname{font-weight:900;color:var(--navy);font-size:1.25rem}
+.vol{
+  margin:14px 0 4px;font-size:3.1rem;font-weight:900;line-height:1.2;
+  background:linear-gradient(110deg,var(--sky),var(--blue),var(--navy),var(--blue),var(--sky));background-size:300% 100%;
+  -webkit-background-clip:text;background-clip:text;color:transparent;animation:flow 5s linear infinite
+}
+.vol small{font-size:1.2rem}
+.price{font-weight:900;font-size:1.5rem;color:var(--ink)}
+.price small{font-weight:600;font-size:.85rem;color:#46659c;margin-right:4px}
+.card ul{list-style:none;margin:20px 0 24px;text-align:right;flex:1}
+.card li{padding:7px 0;border-bottom:1px dashed rgba(37,99,235,.2);font-size:.94rem;color:#27457c}
+.card li::before{content:"✦";color:var(--sky);margin-left:8px}
+.card .btn{width:100%}
+.plan.hot .ribbon{
+  position:absolute;top:-14px;left:50%;transform:translateX(-50%);z-index:6;white-space:nowrap;
+  padding:4px 18px;border-radius:99px;color:#fff;font-weight:800;font-size:.82rem;
+  background:linear-gradient(110deg,#0ea5e9,#1e3a8a);box-shadow:0 6px 16px rgba(30,58,138,.4)
+}
+
+/* ویژگی‌ها */
+.features{display:grid;grid-template-columns:repeat(3,1fr);gap:26px}
+.feat{
+  padding:30px 26px;border-radius:26px;background:rgba(255,255,255,.85);position:relative;
+  border:2px solid transparent;
+  background-image:linear-gradient(#fff,#f5fbff),linear-gradient(130deg,var(--sky),var(--blue),var(--navy),var(--sky));
+  background-origin:border-box;background-clip:padding-box,border-box;background-size:100%,300% 300%;
+  box-shadow:0 14px 34px rgba(37,99,235,.1);transition:.3s
+}
+.feat:hover{transform:translateY(-6px);box-shadow:0 22px 44px rgba(37,99,235,.2);animation:flow 4s linear infinite}
+.feat .ic{
+  width:56px;height:56px;border-radius:16px;display:grid;place-items:center;font-size:1.6rem;margin-bottom:14px;color:#fff;
+  background:linear-gradient(135deg,var(--sky),var(--blue));box-shadow:0 8px 18px rgba(37,99,235,.3)
+}
+.feat h3{color:var(--navy);margin-bottom:6px}
+.feat p{color:#46659c;font-size:.95rem}
+
+/* مراحل */
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:22px;counter-reset:s}
+.step{padding:28px 22px;border-radius:24px;background:#fff;box-shadow:0 12px 30px rgba(37,99,235,.12);text-align:center;position:relative}
+.step::before{
+  counter-increment:s;content:counter(s);display:grid;place-items:center;width:46px;height:46px;margin:0 auto 12px;border-radius:50%;
+  color:#fff;font-weight:900;background:linear-gradient(135deg,var(--sky),var(--navy));background-size:300% 300%;animation:flow 5s ease infinite
+}
+.step h4{color:var(--navy)}
+.step p{color:#46659c;font-size:.92rem}
+
+/* پشتیبانی */
+.support{
+  margin-top:80px;border-radius:36px;padding:70px 30px;text-align:center;color:#fff;position:relative;overflow:hidden;
+  background:linear-gradient(120deg,#0b2a9e,#1450ff,#00b7ff,#1450ff,#0b2a9e);background-size:400% 400%;animation:flow 10s ease infinite;
+  box-shadow:0 30px 70px rgba(30,58,138,.35)
+}
+.support h2{font-size:clamp(1.6rem,3.4vw,2.5rem);font-weight:900}
+.support p{margin:10px auto 28px;max-width:620px;opacity:.95}
+.support .btn{background:#fff;color:var(--blue);animation:none;font-size:1.15rem;padding:16px 36px;direction:ltr}
+
+/* سوالات */
+.faq{max-width:900px;margin:0 auto;display:grid;gap:14px}
+details{background:#fff;border-radius:18px;padding:18px 24px;box-shadow:0 8px 22px rgba(37,99,235,.1);border-right:5px solid var(--sky)}
+summary{cursor:pointer;font-weight:800;color:var(--navy)}
+details p{margin-top:8px;color:#46659c}
+
+footer{margin-top:80px;padding:34px 0;text-align:center;color:#46659c;border-top:1px solid rgba(37,99,235,.12);background:rgba(255,255,255,.6)}
+footer a{color:var(--blue);font-weight:700;text-decoration:none}
+
+@media(max-width:1100px){.plans{grid-template-columns:repeat(2,1fr)}.features{grid-template-columns:repeat(2,1fr)}.steps{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:640px){
+  nav{display:none}.plans,.features,.steps{grid-template-columns:1fr}
+  .hero{padding:60px 20px 80px;border-radius:26px}.plans{max-width:360px;margin-inline:auto}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+
+/* فونت‌های ضخیم و بولد: لاله‌زار برای تیترها و دکمه‌ها */
+body{font-weight:600}
+h1,h2,h3,h4,.btn,.vol,.price,.pname,.logo,nav a,.badge,.games span,.ribbon,summary,.stats b,.feat h3,.step h4{
+  font-family:'Lalezar','Vazirmatn',Tahoma,sans-serif!important;font-weight:400!important;letter-spacing:0
+}
+.hero h1{font-size:clamp(2.4rem,6vw,4.6rem);line-height:1.45}
+.title h2{font-size:clamp(2.1rem,4vw,3.2rem)}
+.logo{font-size:1.7rem}
+nav a{font-size:1.2rem}
+.btn{font-size:1.3rem;padding:10px 28px}
+.pname{font-size:1.7rem}
+.vol{font-size:4.6rem}
+.vol small{font-size:1.8rem}
+.price{font-size:2.1rem}
+.badge{font-size:1.15rem}
+.games span{font-size:1.25rem}
+.stats b{font-size:2.2rem}
+.feat h3{font-size:1.5rem}.step h4{font-size:1.4rem}
+summary{font-size:1.25rem}
+.support h2{font-size:clamp(2rem,4vw,3.2rem)}
+.card li{font-weight:700}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a class="logo" href="#"><i>⚡</i> اپکس وایرگارد</a>
+    <nav>
+      <a href="#plans">پلن‌ها</a>
+      <a href="#features">ویژگی‌ها</a>
+      <a href="#steps">نحوه خرید</a>
+      <a href="#faq">سوالات متداول</a>
+    </nav>
+    <a class="btn" href="https://t.me/irApexStudio_Admin" target="_blank" rel="noopener">خرید از تلگرام</a>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <div class="hero">
+    <span class="badge">🎮 مخصوص گیمرهای ایرانی</span>
+    <h1>وایرگارد گیمینگ با <span>پینگ پایین</span><br>برای کالاف، پابجی و بازی‌های تحریمی</h1>
+    <p>دیگه نگران ریجن‌لاک، بن شدن آی‌پی و لگ نباش. اتصال سریع، پایدار و اختصاصی مخصوص بازی، با تحویل آنی و پشتیبانی واقعی.</p>
+    <div class="btns">
+      <a class="btn" href="#plans">مشاهده پلن‌ها</a>
+      <a class="btn ghost" href="https://t.me/irApexStudio_Admin" target="_blank" rel="noopener">پشتیبانی تلگرام</a>
+    </div>
+    <div class="stats">
+      <div><b>+۲۰ms</b><small>پینگ مناسب بازی</small></div>
+      <div><b>۲۴/۷</b><small>پشتیبانی آنلاین</small></div>
+      <div><b>آنی</b><small>تحویل کانفیگ</small></div>
+      <div><b>۹۹٪</b><small>پایداری اتصال</small></div>
+    </div>
+  </div>
+
+  <div class="games">
+    <span>Call of Duty Mobile</span>
+    <span>Call of Duty Warzone</span>
+    <span>PUBG Mobile</span>
+    <span>سایر بازی‌های تحریمی</span>
+  </div>
+
+  <section id="plans">
+    <div class="title">
+      <h2>پلن‌های وایرگارد گیمینگ</h2>
+      <p>پلن مناسب خودت رو انتخاب کن و از تلگرام سفارش بده</p>
+    </div>
+
+    <div class="plans" id="planGrid">
+
+      <div class="plan">
+        <div class="card">
+          <div class="pname">وایـرگارد پلـن ۱</div>
+          <div class="vol">5<small> GB</small></div>
+          <div class="price">40.000 <small>تومان</small></div>
+          <ul><li>مناسب تست و مصرف سبک</li><li>پینگ پایین مخصوص گیم</li><li>تحویل آنی کانفیگ</li><li>پشتیبانی تلگرام</li></ul>
+          <a class="btn" href="https://t.me/irApexStudio_Admin" target="_blank" rel="noopener">خرید پلن ۱</a>
+        </div>
+      </div>
+
+      <div class="plan">
+        <div class="card">
+          <div class="pname">وایـرگارد پلـن ۲</div>
+          <div class="vol">10<small> GB</small></div>
+          <div class="price">80.000 <small>تومان</small></div>
+          <ul><li>مناسب گیمر روزمره</li><li>پینگ پایین مخصوص گیم</li><li>تحویل آنی کانفیگ</li><li>پشتیبانی تلگرام</li></ul>
+          <a class="btn" href="https://t.me/irApexStudio_Admin" target="_blank" rel="noopener">خرید پلن ۲</a>
+        </div>
+      </div>
+
+      <div class="plan hot">
+        <span class="ribbon">⭐ پرفروش‌ترین</span>
+        <div class="card">
+          <div class="pname">وایـرگارد پلـن ۳</div>
+          <div class="vol">20<small> GB</small></div>
+          <div class="price">140.000 <small>تومان</small></div>
+          <ul><li>بهترین نسبت قیمت به حجم</li><li>پینگ پایین مخصوص گیم</li><li>تحویل آنی کانفیگ</li><li>پشتیبانی تلگرام</li></ul>
+          <a class="btn" href="https://t.me/irApexStudio_Admin" target="_blank" rel="noopener">خرید پلن ۳</a>
+        </div>
+      </div>
+
+      <div class="plan">
+        <div class="card">
+          <div class="pname">وایـرگارد پلـن ۴</div>
+          <div class="vol">30<small> GB</small></div>
+          <div class="price">200.000 <small>تومان</small></div>
+          <ul><li>مناسب گیمرهای حرفه‌ای</li><li>پینگ پایین مخصوص گیم</li><li>تحویل آنی کانفیگ</li><li>پشتیبانی تلگرام</li></ul>
+          <a class="btn" href="https://t.me/irApexStudio_Admin" target="_blank" rel="noopener">خرید پلن ۴</a>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <section id="features">
+    <div class="title"><h2>چرا اپکس وایرگارد؟</h2><p>ساخته‌شده برای کسی که پینگ و پایداری براش مهمه</p></div>
+    <div class="features">
+      <div class="feat"><div class="ic">⚡</div><h3>پینگ پایین</h3><p>مسیرهای بهینه‌شده برای سرورهای بازی تا تجربه‌ای بدون لگ داشته باشی.</p></div>
+      <div class="feat"><div class="ic">🛡️</div><h3>پایداری بالا</h3><p>اتصال پایدار حتی در ساعات شلوغ، بدون قطعی‌های مکرر وسط مچ.</p></div>
+      <div class="feat"><div class="ic">🎯</div><h3>مخصوص بازی</h3><p>تنظیم‌شده برای کالاف دیوتی، پابجی و بازی‌هایی که برای ایران محدود شده‌اند.</p></div>
+      <div class="feat"><div class="ic">🚀</div><h3>تحویل آنی</h3><p>بعد از پرداخت، کانفیگ در کمترین زمان داخل تلگرام برات ارسال می‌شه.</p></div>
+      <div class="feat"><div class="ic">📱</div><h3>همه دستگاه‌ها</h3><p>اندروید، آیفون، ویندوز و مک با اپلیکیشن رسمی وایرگارد.</p></div>
+      <div class="feat"><div class="ic">💬</div><h3>پشتیبانی واقعی</h3><p>راهنمای نصب و رفع مشکل مستقیم از طریق آیدی تلگرام پشتیبانی.</p></div>
+    </div>
+  </section>
+
+  <section id="steps">
+    <div class="title"><h2>نحوه خرید</h2><p>فقط ۴ مرحله تا شروع بازی</p></div>
+    <div class="steps">
+      <div class="step"><h4>انتخاب پلن</h4><p>یکی از ۴ پلن بالا رو انتخاب کن.</p></div>
+      <div class="step"><h4>پیام به پشتیبانی</h4><p>به آیدی تلگرام ما پیام بده.</p></div>
+      <div class="step"><h4>پرداخت</h4><p>طبق راهنمای پشتیبانی پرداخت کن.</p></div>
+      <div class="step"><h4>دریافت و بازی</h4><p>کانفیگ رو بگیر، وصل شو و بازی کن.</p></div>
+    </div>
+  </section>
+
+  <section id="faq">
+    <div class="title"><h2>سوالات متداول</h2></div>
+    <div class="faq">
+      <details><summary>با این وایرگارد می‌شه کالاف و پابجی بازی کرد؟</summary><p>بله، کانفیگ‌ها مخصوص گیم تنظیم شده‌اند و برای بازی‌های محدودشده برای ایران مناسب‌اند.</p></details>
+      <details><summary>حجم چطور مصرف می‌شه؟</summary><p>فقط ترافیک عبوری از وایرگارد حساب می‌شه. برای بازی معمولاً مصرف بسیار کمتر از ویدیو و دانلوده.</p></details>
+      <details><summary>اگر مشکل اتصال داشتم چه کنم؟</summary><p>به پشتیبانی تلگرام @irApexStudio_Admin پیام بده تا سریع راهنمایی‌ات کنیم.</p></details>
+    </div>
+  </section>
+
+  <div class="support" id="support">
+    <h2>سوال داری یا آماده خریدی؟</h2>
+    <p>برای سفارش، مشاوره انتخاب پلن و پشتیبانی فنی مستقیم به ادمین پیام بده.</p>
+    <a class="btn" href="https://t.me/irApexStudio_Admin" target="_blank" rel="noopener">✈️ @irApexStudio_Admin</a>
+  </div>
+
+</main>
+
+<footer>
+  <div class="wrap">© ۱۴۰۵ اپکس استودیو | پشتیبانی تلگرام: <a href="https://t.me/irApexStudio_Admin" target="_blank" rel="noopener">@irApexStudio_Admin</a></div>
+</footer>
+
+<!-- گرادینت مشترک اژدها -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <linearGradient id="gBody" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#00b7ff"/><stop offset=".5" stop-color="#1450ff"/><stop offset="1" stop-color="#0b2a9e"/>
+    </linearGradient>
+    <symbol id="dHead" viewBox="0 0 140 110">
+      <!-- یال و خارهای پشت سر -->
+      <path d="M92 34 L108 4 L106 36 L128 12 L120 46 L140 34 L126 66 L100 60Z" fill="#06164a" stroke="#5fd4ff" stroke-width="1.5" stroke-linejoin="round"/>
+      <!-- شاخ‌ها -->
+      <path d="M66 30 C58 8 38 -4 14 2 C34 10 44 20 52 40Z" fill="#06164a" stroke="#5fd4ff" stroke-width="1.5" stroke-linejoin="round"/>
+      <path d="M86 28 C92 4 114 -6 136 2 C116 10 108 22 104 40Z" fill="#0b2a9e" stroke="#5fd4ff" stroke-width="1.5" stroke-linejoin="round"/>
+      <!-- فک پایین -->
+      <path d="M10 84 L28 106 L74 110 L110 100 C86 90 44 88 10 84Z" fill="#0b2a9e" stroke="#06164a" stroke-width="3" stroke-linejoin="round"/>
+      <!-- سر -->
+      <path d="M4 72 L30 46 C52 28 86 24 110 36 C132 48 138 72 128 90 C116 106 88 98 62 92 L28 88 L8 84Z" fill="url(#gBody)" stroke="#06164a" stroke-width="3.5" stroke-linejoin="round"/>
+      <!-- دهان و دندان -->
+      <path d="M6 82 L40 88 L100 90" stroke="#06164a" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+      <path d="M16 83 L22 102 L30 86Z M36 87 L43 106 L51 89Z M60 90 L66 104 L74 91Z" fill="#fff" stroke="#06164a" stroke-width="1.5" stroke-linejoin="round"/>
+      <path d="M26 82 L30 72 L34 83Z M50 86 L54 77 L58 87Z" fill="#fff" stroke="#06164a" stroke-width="1.2" stroke-linejoin="round"/>
+      <!-- چشم خشمگین و درخشان -->
+      <path d="M52 58 L100 44 L96 66 C82 72 64 70 52 58Z" fill="#e8fbff" stroke="#06164a" stroke-width="2.5" stroke-linejoin="round"/>
+      <ellipse cx="80" cy="58" rx="4" ry="9" fill="#06164a" transform="rotate(14 80 58)"/>
+      <path d="M44 56 L108 32 L108 46 L58 66Z" fill="#06164a"/>
+      <!-- بینی و خطوط خشم -->
+      <circle cx="16" cy="72" r="3.2" fill="#06164a"/>
+      <path d="M34 54 L48 50 M36 64 L50 60" stroke="#5fd4ff" stroke-width="3" stroke-linecap="round"/>
+      <path d="M104 62 l8 6 M100 74 l10 4 M96 84 l10 2" stroke="#5fd4ff" stroke-width="3" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="dTail" viewBox="0 0 60 60">
+      <path d="M58 4 C34 6 16 18 10 38 L2 58 L20 48 L16 60 L32 46 C40 36 50 24 58 4Z" fill="url(#gBody)" stroke="#06164a" stroke-width="3" stroke-linejoin="round"/>
+      <path d="M2 58 L14 34 L22 42Z" fill="#06164a" stroke="#5fd4ff" stroke-width="1.5" stroke-linejoin="round"/>
+      <path d="M42 22 l6 -8 M30 32 l4 -10 M20 42 l-1 -10" stroke="#e0f7ff" stroke-width="3" stroke-linecap="round"/>
+    </symbol>
+  </defs>
+</svg>
+
+<script>
+// اژدها را دور هر پلن می‌پیچاند: بدنه + فلس + سر + دم
+document.querySelectorAll('.plan').forEach(function(p){
+  var ns='http://www.w3.org/2000/svg';
+  var svg=document.createElementNS(ns,'svg');
+  svg.setAttribute('class','dragon');
+  svg.setAttribute('preserveAspectRatio','none');
+  svg.setAttribute('aria-hidden','true');
+
+  function draw(){
+    var w=p.offsetWidth,h=p.offsetHeight,r=34,o=6;
+    svg.setAttribute('viewBox','0 0 '+w+' '+h);
+    // مسیر مستطیل گرد؛ شروع از بالا-راست (جای سر) و حرکت ساعتگرد تا دم پایین-چپ
+    var d='M'+(w-r-o)+' '+o+
+      ' H'+(r+o)+' Q'+o+' '+o+' '+o+' '+(r+o)+
+      ' V'+(h-r-o)+' Q'+o+' '+(h-o)+' '+(r+o)+' '+(h-o)+
+      ' H'+(w-r-o)+' Q'+(w-o)+' '+(h-o)+' '+(w-o)+' '+(h-r-o)+
+      ' V'+(r+o)+' Q'+(w-o)+' '+(o+4)+' '+(w-r-o)+' '+(o+4);
+    svg.innerHTML=
+      '<path class="body-out" d="'+d+'"/>'+
+      '<path class="body-main" d="'+d+'"/>'+
+      '<path class="body-belly" d="'+d+'"/>'+
+      '<path class="body-scale" d="'+d+'"/>';
+    // خارهای تیز روی پشت اژدها
+    var tmp=svg.querySelector('.body-main'),L=tmp.getTotalLength(),sp='';
+    for(var l=110;l<L-40;l+=46){
+      var A=tmp.getPointAtLength(l),B=tmp.getPointAtLength(l+2);
+      var tx=B.x-A.x,ty=B.y-A.y,m=Math.hypot(tx,ty)||1;tx/=m;ty/=m;
+      var nx=-ty,ny=tx,bx=A.x+nx*10,by=A.y+ny*10;
+      sp+='<path class="spike" d="M'+(bx-tx*10)+' '+(by-ty*8)+' L'+(bx+nx*20-tx*12)+' '+(by+ny*14-ty*10)+' L'+(bx+tx*10)+' '+(by+ty*8)+'Z"/>';
+    }
+    svg.insertAdjacentHTML('afterbegin',sp);
+  }
+  p.appendChild(svg);
+  draw();
+
+  var head=document.createElementNS(ns,'svg');
+  head.setAttribute('class','head');head.setAttribute('viewBox','0 0 140 110');
+  head.innerHTML='<use href="#dHead"/>';
+  var tail=document.createElementNS(ns,'svg');
+  tail.setAttribute('class','tail');tail.setAttribute('viewBox','0 0 60 60');
+  tail.innerHTML='<use href="#dTail"/>';
+  p.appendChild(head);p.appendChild(tail);
+
+  if(window.ResizeObserver){new ResizeObserver(draw).observe(p);}
+  else{window.addEventListener('resize',draw);}
+});
+</script>
+</body>
+</html>
