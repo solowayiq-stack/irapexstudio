@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>ApexAi</title>
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #070b14;
+      --panel: #0d1424;
+      --panel-2: #121c33;
+      --border: rgba(56, 189, 248, 0.16);
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-2: #6366f1;
+      --danger: #f43f5e;
+      --ok: #22c55e;
+      --radius: 16px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Vazirmatn', system-ui, sans-serif; }
+    body {
+      background: radial-gradient(circle at top left, #0f1c3f 0%, var(--bg) 50%);
+      color: var(--text);
+      height: 100dvh;
+      overflow: hidden;
+      display: flex;
+    }
+
+    .sidebar {
+      width: 270px;
+      background: rgba(13, 20, 36, 0.92);
+      border-left: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      padding: 16px;
+      gap: 12px;
+      transition: transform 0.25s ease;
+      z-index: 30;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+    }
+    .brand-logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      font-size: 1.15rem;
+      letter-spacing: 0.3px;
+    }
+    .brand-badge {
+      width: 34px; height: 34px; border-radius: 10px;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      display: grid; place-items: center; font-weight: 800; color: #fff;
+      box-shadow: 0 0 18px rgba(56, 189, 248, 0.35);
+    }
+    .btn-new {
+      width: 100%; padding: 11px 14px; border-radius: 12px; border: 1px solid var(--border);
+      background: linear-gradient(135deg, rgba(56,189,248,0.18), rgba(99,102,241,0.18));
+      color: var(--text); font-weight: 700; cursor: pointer; transition: 0.2s;
+    }
+    .btn-new:hover { border-color: var(--accent); transform: translateY(-1px); }
+
+    .threads-title { font-size: 0.78rem; color: var(--muted); margin-top: 4px; }
+    .threads-list {
+      flex: 1; overflow-y: auto; display: flex; flex-direction: column; gap: 6px;
+    }
+    .thread-item {
+      padding: 10px 12px; border-radius: 10px; cursor: pointer; font-size: 0.88rem;
+      color: var(--muted); border: 1px solid transparent; display: flex; justify-content: space-between; align-items: center;
+    }
+    .thread-item:hover { background: rgba(255,255,255,0.04); color: var(--text); }
+    .thread-item.active { background: var(--panel-2); color: var(--text); border-color: var(--border); }
+    .thread-name { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 185px; }
+    .thread-del { background: none; border: none; color: var(--muted); cursor: pointer; font-size: 0.9rem; }
+    .thread-del:hover { color: var(--danger); }
+
+    .sidebar-footer {
+      border-top: 1px solid var(--border); padding-top: 10px; font-size: 0.78rem; color: var(--muted);
+      display: flex; justify-content: space-between; align-items: center;
+    }
+    .status-dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: var(--ok); margin-left: 6px; }
+
+    .main { flex: 1; display: flex; flex-direction: column; min-width: 0; position: relative; }
+    .topbar {
+      height: 60px; padding: 0 16px; border-bottom: 1px solid var(--border);
+      background: rgba(7, 11, 20, 0.78); backdrop-filter: blur(12px);
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    }
+    .menu-btn {
+      display: none; background: var(--panel-2); border: 1px solid var(--border);
+      color: var(--text); padding: 7px 10px; border-radius: 10px; cursor: pointer;
+    }
+    .topbar-title { font-weight: 700; font-size: 0.98rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .btn-clear {
+      background: transparent; border: 1px solid var(--border); color: var(--muted);
+      padding: 6px 12px; border-radius: 10px; font-size: 0.82rem; cursor: pointer;
+    }
+    .btn-clear:hover { color: var(--danger); border-color: rgba(244,63,94,0.45); }
+
+    .chat-area {
+      flex: 1; overflow-y: auto; padding: 20px 16px; display: flex; flex-direction: column; gap: 14px;
+    }
+    .empty-state {
+      margin: auto; text-align: center; max-width: 420px; color: var(--muted);
+    }
+    .empty-state h2 { color: var(--text); font-size: 1.4rem; margin-bottom: 8px; }
+    .msg {
+      max-width: min(82%, 720px); padding: 12px 16px; border-radius: var(--radius);
+      line-height: 1.75; font-size: 0.94rem; white-space: pre-wrap; word-wrap: break-word;
+      border: 1px solid transparent;
+    }
+    .msg.user {
+      align-self: flex-start;
+      background: linear-gradient(135deg, rgba(56,189,248,0.22), rgba(99,102,241,0.28));
+      border-color: rgba(56,189,248,0.3);
+    }
+    .msg.ai {
+      align-self: flex-end;
+      background: var(--panel);
+      border-color: var(--border);
+    }
+    .msg img {
+      max-width: 220px; border-radius: 10px; margin-bottom: 8px; display: block; border: 1px solid var(--border);
+    }
+
+    .composer-wrap {
+      padding: 12px 16px 16px; border-top: 1px solid var(--border);
+      background: rgba(7, 11, 20, 0.88); backdrop-filter: blur(12px);
+    }
+    .img-preview {
+      display: none; align-items: center; gap: 10px; margin-bottom: 8px;
+      background: var(--panel-2); padding: 6px 10px; border-radius: 10px; width: fit-content;
+    }
+    .img-preview img { width: 42px; height: 42px; object-fit: cover; border-radius: 6px; }
+    .composer {
+      display: flex; align-items: flex-end; gap: 8px;
+      background: var(--panel); border: 1px solid var(--border); border-radius: 16px; padding: 8px;
+    }
+    .composer:focus-within { border-color: var(--accent); box-shadow: 0 0 0 2px rgba(56,189,248,0.12); }
+    .icon-btn {
+      width: 40px; height: 40px; border-radius: 12px; border: 1px solid var(--border);
+      background: var(--panel-2); color: var(--text); cursor: pointer; display: grid; place-items: center; flex-shrink: 0;
+    }
+    textarea {
+      flex: 1; background: transparent; border: none; color: var(--text); resize: none;
+      font-size: 0.94rem; line-height: 1.5; max-height: 130px; padding: 8px 6px; outline: none;
+    }
+    .btn-send {
+      height: 40px; padding: 0 18px; border-radius: 12px; border: none; cursor: pointer;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2)); color: #fff; font-weight: 700;
+      flex-shrink: 0;
+    }
+    .btn-send:disabled { opacity: 0.5; cursor: not-allowed; }
+
+    .overlay { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.55); z-index: 20; }
+    @media (max-width: 768px) {
+      .sidebar { position: fixed; top: 0; bottom: 0; right: 0; transform: translateX(100%); }
+      .sidebar.open { transform: translateX(0); }
+      .overlay.show { display: block; }
+      .menu-btn { display: inline-flex; }
+      .msg { max-width: 92%; }
+    }
+  </style>
+</head>
+<body>
+  <div class="overlay" id="overlay"></div>
+
+  <aside class="sidebar" id="sidebar">
+    <div class="brand">
+      <div class="brand-logo">
+        <div class="brand-badge">A</div>
+        <span>ApexAi</span>
+      </div>
+    </div>
+    <button class="btn-new" id="newChatBtn">＋ گفتگوی جدید</button>
+    <div class="threads-title">گفتگوهای اخیر</div>
+    <div class="threads-list" id="threadsList"></div>
+    <div class="sidebar-footer">
+      <span><span class="status-dot"></span>آنلاین</span>
+      <span>Apex Studio</span>
+    </div>
+  </aside>
+
+  <main class="main">
+    <header class="topbar">
+      <button class="menu-btn" id="menuBtn">☰</button>
+      <div class="topbar-title" id="chatTitle">گفتگوی جدید</div>
+      <button class="btn-clear" id="clearChatBtn">پاک کردن</button>
+    </header>
+
+    <section class="chat-area" id="chatArea"></section>
+
+    <footer class="composer-wrap">
+      <div class="img-preview" id="imgPreview">
+        <img id="previewImg" src="" alt="" />
+        <span style="font-size:0.8rem;color:var(--muted)" id="previewName"></span>
+        <button class="thread-del" id="removeImgBtn">✕</button>
+      </div>
+      <div class="composer">
+        <input type="file" id="imageInput" accept="image/*" hidden />
+        <button class="icon-btn" id="attachBtn" title="ارسال عکس (حداکثر ۳ مگابایت)">📷</button>
+        <textarea id="promptInput" rows="1" placeholder="پیام، خطا یا سوال کد بنویس..."></textarea>
+        <button class="btn-send" id="sendBtn">ارسال</button>
+      </div>
+    </footer>
+  </main>
+
+  <script>
+    const WORKER_URL = "https://ai.irapexstudio.ir";
+    const STORAGE_KEY = "apexai_modern_v1";
+    const MAX_IMG_BYTES = 3 * 1024 * 1024;
+
+    let state = loadState();
+    let selectedImage = null;
+
+    const els = {
+      sidebar: document.getElementById("sidebar"),
+      overlay: document.getElementById("overlay"),
+      menuBtn: document.getElementById("menuBtn"),
+      newChatBtn: document.getElementById("newChatBtn"),
+      threadsList: document.getElementById("threadsList"),
+      chatTitle: document.getElementById("chatTitle"),
+      clearChatBtn: document.getElementById("clearChatBtn"),
+      chatArea: document.getElementById("chatArea"),
+      promptInput: document.getElementById("promptInput"),
+      sendBtn: document.getElementById("sendBtn"),
+      attachBtn: document.getElementById("attachBtn"),
+      imageInput: document.getElementById("imageInput"),
+      imgPreview: document.getElementById("imgPreview"),
+      previewImg: document.getElementById("previewImg"),
+      previewName: document.getElementById("previewName"),
+      removeImgBtn: document.getElementById("removeImgBtn"),
+    };
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) return JSON.parse(raw);
+      } catch {}
+      return { threads: [], activeId: null };
+    }
+
+    function saveState() {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch {}
+    }
+
+    function getActiveThread() {
+      let t = state.threads.find(x => x.id === state.activeId);
+      if (!t) {
+        t = { id: "t_" + Date.now(), title: "گفتگوی جدید", messages: [], memorySummary: "" };
+        state.threads.unshift(t);
+        state.activeId = t.id;
+        saveState();
+      }
+      return t;
+    }
+
+    function buildLocalSummary(messages) {
+      return messages
+        .slice(-8)
+        .map(m => `${m.role === "user" ? "کاربر" : "ApexAi"}: ${String(m.text || "").replace(/\s+/g, " ").trim()}`)
+        .join(" | ")
+        .slice(-700);
+    }
+
+    function renderThreads() {
+      els.threadsList.innerHTML = "";
+      state.threads.forEach(t => {
+        const item = document.createElement("div");
+        item.className = "thread-item" + (t.id === state.activeId ? " active" : "");
+        item.innerHTML = `<span class="thread-name">${escapeHtml(t.title)}</span>`;
+        const del = document.createElement("button");
+        del.className = "thread-del";
+        del.textContent = "🗑";
+        del.onclick = (e) => {
+          e.stopPropagation();
+          state.threads = state.threads.filter(x => x.id !== t.id);
+          if (state.activeId === t.id) state.activeId = state.threads[0]?.id || null;
+          saveState();
+          render();
+        };
+        item.appendChild(del);
+        item.onclick = () => {
+          state.activeId = t.id;
+          saveState();
+          closeSidebar();
+          render();
+        };
+        els.threadsList.appendChild(item);
+      });
+    }
+
+    function renderChat() {
+      const thread = getActiveThread();
+      els.chatTitle.textContent = thread.title;
+      els.chatArea.innerHTML = "";
+
+      if (!thread.messages.length) {
+        els.chatArea.innerHTML = `
+          <div class="empty-state">
+            <h2>سلام کاکو، ApexAi آماده است</h2>
+            <p>سوال کد، متن یا عکس (تا ۳ مگابایت) بفرست تا شروع کنیم.</p>
+          </div>`;
+        return;
+      }
+
+      thread.messages.forEach(m => {
+        const div = document.createElement("div");
+        div.className = "msg " + (m.role === "user" ? "user" : "ai");
+        if (m.imageDataUrl) {
+          const img = document.createElement("img");
+          img.src = m.imageDataUrl;
+          div.appendChild(img);
+        }
+        const span = document.createElement("span");
+        span.textContent = m.text;
+        div.appendChild(span);
+        els.chatArea.appendChild(div);
+      });
+      els.chatArea.scrollTop = els.chatArea.scrollHeight;
+    }
+
+    function render() {
+      renderThreads();
+      renderChat();
+    }
+
+    function escapeHtml(s) {
+      return String(s).replace(/[&<>"']/g, c => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[c]));
+    }
+
+    function closeSidebar() {
+      els.sidebar.classList.remove("open");
+      els.overlay.classList.remove("show");
+    }
+
+    async function sendMessage() {
+      const text = els.promptInput.value.trim();
+      if (!text && !selectedImage) return;
+
+      const thread = getActiveThread();
+      if (!thread.messages.length && text) {
+        thread.title = text.slice(0, 28) + (text.length > 28 ? "..." : "");
+      }
+
+      const userMsg = {
+        role: "user",
+        text: text || "این عکس را بررسی کن",
+        imageDataUrl: selectedImage?.dataUrl || null
+      };
+      thread.messages.push(userMsg);
+      const pendingImg = selectedImage;
+
+      els.promptInput.value = "";
+      els.promptInput.style.height = "auto";
+      clearImage();
+      els.sendBtn.disabled = true;
+
+      const loadingMsg = { role: "ai", text: "در حال پردازش..." };
+      thread.messages.push(loadingMsg);
+      render();
+
+      try {
+        const payload = {
+          prompt: userMsg.text,
+          memorySummary: thread.memorySummary || "",
+          history: thread.messages.slice(-7, -1).map(m => ({ role: m.role, text: m.text })),
+          image: pendingImg ? { base64: pendingImg.base64, mimeType: pendingImg.mimeType } : null
+        };
+
+        const res = await fetch(WORKER_URL, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload)
+        });
+
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok) {
+          throw new Error(data.error || `خطای سرور (${res.status})`);
+        }
+
+        loadingMsg.text = data.reply || data.text || "پاسخی دریافت نشد.";
+        thread.memorySummary = buildLocalSummary(thread.messages);
+      } catch (err) {
+        loadingMsg.text = "خطا در اتصال: " + err.message;
+      } finally {
+        els.sendBtn.disabled = false;
+        saveState();
+        render();
+      }
+    }
+
+    function clearImage() {
+      selectedImage = null;
+      els.imageInput.value = "";
+      els.imgPreview.style.display = "none";
+    }
+
+    els.menuBtn.onclick = () => {
+      els.sidebar.classList.add("open");
+      els.overlay.classList.add("show");
+    };
+    els.overlay.onclick = closeSidebar;
+    els.newChatBtn.onclick = () => {
+      const t = { id: "t_" + Date.now(), title: "گفتگوی جدید", messages: [], memorySummary: "" };
+      state.threads.unshift(t);
+      state.activeId = t.id;
+      saveState();
+      closeSidebar();
+      render();
+    };
+    els.clearChatBtn.onclick = () => {
+      const thread = getActiveThread();
+      thread.messages = [];
+      thread.memorySummary = "";
+      thread.title = "گفتگوی جدید";
+      saveState();
+      render();
+    };
+    els.attachBtn.onclick = () => els.imageInput.click();
+    els.removeImgBtn.onclick = clearImage;
+    els.imageInput.onchange = (e) => {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      if (file.size > MAX_IMG_BYTES) {
+        alert("حجم عکس نباید بیشتر از ۳ مگابایت باشد.");
+        return;
+      }
+      const reader = new FileReader();
+      reader.onload = () => {
+        const dataUrl = reader.result;
+        selectedImage = {
+          base64: dataUrl.split(",")[1],
+          mimeType: file.type,
+          name: file.name,
+          dataUrl
+        };
+        els.previewImg.src = dataUrl;
+        els.previewName.textContent = file.name;
+        els.imgPreview.style.display = "flex";
+      };
+      reader.readAsDataURL(file);
+    };
+    els.sendBtn.onclick = sendMessage;
+    els.promptInput.addEventListener("input", () => {
+      els.promptInput.style.height = "auto";
+      els.promptInput.style.height = Math.min(els.promptInput.scrollHeight, 130) + "px";
+    });
+    els.promptInput.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" && !e.shiftKey) {
+        e.preventDefault();
+        sendMessage();
+      }
+    });
+
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", () => {
+        navigator.serviceWorker.register("./sw.js").catch(() => {});
+      });
+    }
+
+    render();
+  </script>
+</body>
+</html>
