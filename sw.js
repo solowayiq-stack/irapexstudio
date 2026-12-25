@@ -1,4 +1,4 @@
-const CACHE_NAME = "apexai-v3";
+const CACHE_NAME = "apexai-v4";
 const STATIC_ASSETS = [
   "./",
   "./index.html"
@@ -33,6 +33,14 @@ self.addEventListener("fetch", (event) => {
   const url = new URL(req.url);
   if (url.origin !== self.location.origin) return;
 
+  // درخواست‌های صفحه (HTML) همیشه از شبکه خوانده شوند تا توکن/هش لاگین از بین نرود
+  if (req.mode === "navigate") {
+    event.respondWith(
+      fetch(req).catch(() => caches.match("./index.html"))
+    );
+    return;
+  }
+
   event.respondWith(
     fetch(req)
       .then((res) => {
@@ -42,6 +50,6 @@ self.addEventListener("fetch", (event) => {
         }
         return res;
       })
-      .catch(() => caches.match(req).then((cached) => cached || caches.match("./index.html")))
+      .catch(() => caches.match(req))
   );
 });
