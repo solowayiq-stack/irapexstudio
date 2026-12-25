@@ -157,7 +157,7 @@
     const MAX_IMAGE_BYTES = 3 * 1024 * 1024;
 
     let idToken = sessionStorage.getItem("apex_id_token") || "";
-    let selectedImage = null; // { mimeType, base64, dataUrl, name }
+    let selectedImage = null;
 
     const chatEl = document.getElementById("chat");
     const statusEl = document.getElementById("status");
@@ -178,6 +178,17 @@
     const welcomeHTML = chatEl.innerHTML;
     let chats = [], current = null, storeKey = "";
 
+    function consumeAuthFromUrl() {
+      const q = new URLSearchParams(location.search);
+      const h = new URLSearchParams(location.hash.replace(/^#/, ""));
+      const token = q.get("id_token") || q.get("credential") || h.get("id_token") || h.get("credential");
+      if (token) {
+        idToken = token;
+        sessionStorage.setItem("apex_id_token", idToken);
+        history.replaceState(null, "", location.pathname + (q.get("next") ? `?next=${encodeURIComponent(q.get("next"))}` : ""));
+      }
+    }
+
     function loadChats() {
       const p = idToken ? decodeJwtPayload(idToken) : null;
       storeKey = p ? `apex_chats_${p.sub}` : "";
@@ -187,7 +198,6 @@
     }
 
     function saveChats() {
-      // عکس‌ها ذخیره نمی‌شوند تا حافظهٔ مرورگر پر نشود
       try { if (storeKey) localStorage.setItem(storeKey, JSON.stringify(chats.slice(0, 30))); } catch {}
     }
 
@@ -222,7 +232,6 @@
     document.getElementById("menuBtn").onclick = () => sidebar.classList.toggle("open");
     document.querySelector("main").addEventListener("click", () => sidebar.classList.remove("open"));
     promptInput.addEventListener("keydown", (e) => {
-      // در دسکتاپ: Enter ارسال، Shift+Enter خط جدید
       if (e.key === "Enter" && !e.shiftKey && !e.isComposing && matchMedia("(pointer:fine)").matches) {
         e.preventDefault();
         if (!sendBtn.disabled) sendBtn.click();
@@ -278,7 +287,6 @@
       return box;
     }
 
-    // متن فقط به صورت textContent وارد صفحه می‌شود (امن در برابر تزریق HTML)
     function renderRich(el, text) {
       text.split(/^[ \t]*```/m).forEach((part, i) => {
         if (i % 2) {
@@ -302,7 +310,6 @@
       if (chip) { promptInput.value = chip.dataset.q; promptInput.focus(); }
     });
 
-    // سرور نوع جواب را از قبل اعلام نمی‌کند؛ از روی متن درخواست حدس می‌زنیم
     function showThinking(el, message) {
       const isCode = /کد(?!ا)|اسکریپت|برنامه[ ‌]?نویس|تابع|پایتون|جاوا|\b(code|script|html|css|python|javascript|function)\b/i.test(message);
       el.innerHTML = '<div class="think"><span class="dots"><i></i><i></i><i></i></span><span></span></div>';
@@ -357,7 +364,7 @@
     logoutBtn.addEventListener("click", () => {
       idToken = "";
       sessionStorage.removeItem("apex_id_token");
-      google.accounts.id.disableAutoSelect();
+      google.accounts.id?.disableAutoSelect?.();
       applyAuthUI();
       loadChats();
     });
@@ -431,7 +438,6 @@
         thinkingEl.textContent = reply.t;
         setStatus("پاسخ دریافت شد.", "ok");
       } catch (err) {
-        // اگر وسط کار قطع شد، متن رسیده حفظ می‌شود
         if (reply.t === "پاسخی دریافت نشد.") reply.t = "خطا در دریافت پاسخ.";
         thinkingEl.textContent = reply.t;
         setStatus(err.message || "Failed to fetch", "err");
@@ -444,6 +450,7 @@
     });
 
     window.addEventListener("load", () => {
+      consumeAuthFromUrl();
       applyAuthUI();
       loadChats();
       if (window.google?.accounts?.id) {
