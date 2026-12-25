@@ -66,6 +66,34 @@
       aside.open{visibility:visible;transform:none;box-shadow:0 0 0 100vmax rgba(0,0,0,.45)}
       .badge,#userName{display:none}
     }
+    body{background:radial-gradient(800px 420px at 50% -10%,color-mix(in srgb,var(--accent) 16%,transparent),transparent 70%),var(--bg)}
+    .logo,.msg.ai::before{background:linear-gradient(135deg,#2447d8,#7c3aed 60%,#0ea5b7);color:#fff}
+    .msg.ai::before{content:"✦";box-shadow:0 4px 14px rgba(99,80,230,.35)}
+    .msg{flex:none}
+    .msg.user{border:1px solid var(--border);border-end-end-radius:6px}
+    .hero{margin:auto 0;text-align:center;padding:12px 0}
+    .orb{width:64px;height:64px;margin:0 auto 14px;border-radius:22px;display:grid;place-items:center;font-size:30px;color:#fff;background:linear-gradient(135deg,#2447d8,#7c3aed 60%,#0ea5b7);box-shadow:0 12px 36px rgba(99,80,230,.45)}
+    .hero h1{margin:0;font-size:1.6rem}
+    .hero p{margin:6px 0 20px;color:var(--muted)}
+    .chips{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px}
+    .chips .btn{padding:14px;white-space:normal;background:var(--surface);border-radius:16px}
+    .chips .btn:hover{border-color:var(--accent)}
+    .code{direction:ltr;text-align:left;margin:10px 0;border-radius:14px;overflow:hidden;background:#0d1117;color:#e6edf3;border:1px solid #30363d;white-space:normal}
+    .code-head{display:flex;justify-content:space-between;align-items:center;padding:4px 6px 4px 14px;background:#161b22;font:500 .76rem ui-monospace,monospace;color:#9da7b3}
+    .copy{display:inline-flex;align-items:center;gap:6px;min-height:36px;padding:0 10px;border:0;border-radius:8px;background:none;color:inherit;font:500 .76rem Vazirmatn,system-ui,sans-serif;cursor:pointer}
+    .copy:hover{background:#30363d;color:#fff}
+    .code pre{margin:0;padding:14px;overflow-x:auto;white-space:pre;font:.84rem/1.7 ui-monospace,Consolas,monospace}
+    .inline{direction:ltr;unicode-bidi:isolate;background:var(--surface);border:1px solid var(--border);border-radius:6px;padding:0 5px;font-family:ui-monospace,monospace;font-size:.86em}
+    .think{display:flex;align-items:center;gap:10px;min-height:30px;color:var(--muted);font-size:.88rem;white-space:normal}
+    .dots{display:flex;gap:5px;direction:ltr}
+    .dots i{width:8px;height:8px;border-radius:50%;background:#7c3aed;animation:bounce 1.2s ease-in-out infinite}
+    .dots i:nth-child(2){animation-delay:.15s;background:#2447d8}
+    .dots i:nth-child(3){animation-delay:.3s;background:#0ea5b7}
+    @keyframes bounce{0%,60%,100%{transform:translateY(0);opacity:.45}30%{transform:translateY(-7px);opacity:1}}
+    .skeleton{padding:14px;display:grid;gap:10px}
+    .skeleton b{height:9px;border-radius:6px;background:linear-gradient(90deg,#1f2733,#4b5a75,#1f2733);background-size:200% 100%;animation:write 1.6s linear infinite}
+    @keyframes write{from{background-position:200% 0}to{background-position:0 0}}
+    @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
   </style>
 </head>
 <body>
@@ -94,7 +122,16 @@
   </aside>
   <main>
     <section id="chat" class="chat">
-      <div class="msg ai">سلام! بعد از ورود با جیمیل، هر سوالی یا عکسی (تا ۳ مگابایت) دوست داری بفرست.</div>
+      <div class="hero">
+        <div class="orb">✦</div>
+        <h1>سلام، چطور کمکت کنم؟</h1>
+        <p>بعد از ورود با جیمیل، سوالت رو بنویس یا عکس بفرست (تا ۳ مگابایت).</p>
+        <div class="chips">
+          <button class="btn" type="button" data-q="برام یه کد بنویس که ">💻 کمک در کدنویسی</button>
+          <button class="btn" type="button" data-q="یه متن بنویس دربارهٔ ">✍️ نوشتن متن</button>
+          <button class="btn" type="button" data-q="ساده برام توضیح بده: ">💡 توضیح یک موضوع</button>
+        </div>
+      </div>
     </section>
 
     <form id="composer" class="composer">
@@ -224,10 +261,60 @@
       }
     }
 
+    const COPY_ICON = '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>';
+
+    function makeCodeBlock(lang, code) {
+      const box = document.createElement("div");
+      box.className = "code";
+      box.innerHTML = `<div class="code-head"><span></span><button type="button" class="copy">${COPY_ICON}<span>کپی</span></button></div><pre></pre>`;
+      box.querySelector(".code-head > span").textContent = lang || "code";
+      box.querySelector("pre").textContent = code;
+      const label = box.querySelector(".copy span");
+      box.querySelector(".copy").onclick = async () => {
+        try { await navigator.clipboard.writeText(code); label.textContent = "کپی شد ✓"; }
+        catch { label.textContent = "کپی نشد"; }
+        setTimeout(() => (label.textContent = "کپی"), 1800);
+      };
+      return box;
+    }
+
+    // متن فقط به صورت textContent وارد صفحه می‌شود (امن در برابر تزریق HTML)
+    function renderRich(el, text) {
+      text.split(/^[ \t]*```/m).forEach((part, i) => {
+        if (i % 2) {
+          const nl = part.indexOf("\n");
+          el.append(makeCodeBlock(part.slice(0, nl).trim(), part.slice(nl + 1).replace(/\n$/, "")));
+          return;
+        }
+        part.replace(/^\n+|\n+$/g, "").split(/(`[^`\n]+`|\*\*[^*\n]+\*\*)/).forEach(bit => {
+          const isCode = /^`.+`$/.test(bit), isBold = /^\*\*.+\*\*$/.test(bit);
+          if (!isCode && !isBold) return el.append(bit);
+          const node = document.createElement(isCode ? "code" : "strong");
+          if (isCode) node.className = "inline";
+          node.textContent = isCode ? bit.slice(1, -1) : bit.slice(2, -2);
+          el.append(node);
+        });
+      });
+    }
+
+    chatEl.addEventListener("click", (e) => {
+      const chip = e.target.closest("[data-q]");
+      if (chip) { promptInput.value = chip.dataset.q; promptInput.focus(); }
+    });
+
+    // سرور نوع جواب را از قبل اعلام نمی‌کند؛ از روی متن درخواست حدس می‌زنیم
+    function showThinking(el, message) {
+      const isCode = /کد(?!ا)|اسکریپت|برنامه[ ‌]?نویس|تابع|پایتون|جاوا|\b(code|script|html|css|python|javascript|function)\b/i.test(message);
+      el.innerHTML = '<div class="think"><span class="dots"><i></i><i></i><i></i></span><span></span></div>';
+      el.querySelector(".think > span:last-child").textContent = isCode ? "در حال نوشتن کد..." : "در حال فکر کردن...";
+      if (isCode) el.insertAdjacentHTML("beforeend", '<div class="code"><div class="code-head"><span>code</span></div><div class="skeleton"><b style="width:55%"></b><b style="width:80%"></b><b style="width:65%"></b><b style="width:40%"></b></div></div>');
+      chatEl.scrollTop = chatEl.scrollHeight;
+    }
+
     function appendMessage(role, text, imgUrl = "") {
       const div = document.createElement("div");
       div.className = `msg ${role}`;
-      if (text) div.appendChild(document.createTextNode(text));
+      if (text) role === "ai" ? renderRich(div, text) : div.append(text);
       if (imgUrl) {
         const img = document.createElement("img");
         img.src = imgUrl;
@@ -302,7 +389,8 @@
       promptInput.value = "";
       clearImage();
 
-      const thinkingEl = appendMessage("ai", "در حال فکر کردن...");
+      const thinkingEl = appendMessage("ai", "");
+      showThinking(thinkingEl, message);
       sendBtn.disabled = true;
       setStatus("ارسال به سرور...");
 
