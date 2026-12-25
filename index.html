@@ -381,6 +381,9 @@
       }
       const chat = current;
       const reply = { r: "ai", t: "پاسخی دریافت نشد." };
+      const history = chat.msgs.slice(-10)
+        .filter(m => !["پاسخی دریافت نشد.", "خطا در دریافت پاسخ."].includes(m.t))
+        .map(m => ({ role: m.r === "ai" ? "model" : "user", text: m.t }));
       chat.msgs.push({ r: "user", t: message || "📷 عکس" });
       saveChats();
       render();
@@ -401,8 +404,25 @@
             "Content-Type": "application/json",
             "Authorization": `Bearer ${idToken}`
           },
-          body: JSON.stringify({ message, image: payloadImage })
+          body: JSON.stringify({ message, image: payloadImage, history, stream: true })
         });
+        if (res.ok && res.headers.get("Content-Type")?.startsWith("text/plain")) {
+          const reader = res.body.getReader();
+          const decoder = new TextDecoder();
+          let full = "";
+          while (true) {
+            const { done, value } = await reader.read();
+            if (done) break;
+            full += decoder.decode(value, { stream: true });
+            reply.t = full;
+            const atBottom = chatEl.scrollHeight - chatEl.scrollTop - chatEl.clientHeight < 80;
+            thinkingEl.replaceChildren();
+            renderRich(thinkingEl, full);
+            if (atBottom) chatEl.scrollTop = chatEl.scrollHeight;
+          }
+          setStatus("پاسخ دریافت شد.", "ok");
+          return;
+        }
         const data = await res.json().catch(() => ({}));
         if (!res.ok) {
           throw new Error(data.error || `خطای سرور (${res.status})`);
@@ -411,7 +431,8 @@
         thinkingEl.textContent = reply.t;
         setStatus("پاسخ دریافت شد.", "ok");
       } catch (err) {
-        reply.t = "خطا در دریافت پاسخ.";
+        // اگر وسط کار قطع شد، متن رسیده حفظ می‌شود
+        if (reply.t === "پاسخی دریافت نشد.") reply.t = "خطا در دریافت پاسخ.";
         thinkingEl.textContent = reply.t;
         setStatus(err.message || "Failed to fetch", "err");
       } finally {
