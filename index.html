@@ -2,211 +2,76 @@
 <html lang="fa" dir="rtl">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>ApexAi — دستیار هوش مصنوعی</title>
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;700&display=swap" rel="stylesheet" />
   <script src="https://accounts.google.com/gsi/client" async defer></script>
   <style>
-    :root {
-      --bg: #0b0f19;
-      --panel: #121827;
-      --panel-2: #182136;
-      --border: rgba(255, 255, 255, 0.09);
-      --text: #eef2ff;
-      --muted: #94a3b8;
-      --accent: #6366f1;
-      --accent-2: #22d3ee;
-      --danger: #f43f5e;
-      --ok: #10b981;
+    :root{color-scheme:light;--bg:#fff;--surface:#f3f5f8;--border:#e2e6ec;--text:#17202e;--muted:#667085;--accent:#2447d8;--on-accent:#fff;--danger:#c4283c;--ok:#0f7a55}
+    @media (prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#14171d;--surface:#1f242d;--border:#2e3440;--text:#e9edf4;--muted:#98a2b3;--accent:#8aa2ff;--on-accent:#0d1430;--danger:#ff7a8a;--ok:#4ccf9d}}
+    *{box-sizing:border-box}
+    body{margin:0;height:100dvh;display:flex;flex-direction:column;background:var(--bg);color:var(--text);font-family:Vazirmatn,system-ui,sans-serif}
+    header{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:10px 18px;border-bottom:1px solid var(--border)}
+    .brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:1.1rem}
+    .logo,.msg.ai::before{display:grid;place-items:center;width:32px;height:32px;border-radius:9px;background:var(--accent);color:var(--on-accent);font-weight:700}
+    .badge{font-size:.72rem;font-weight:500;color:var(--muted);border:1px solid var(--border);border-radius:999px;padding:2px 9px}
+    .auth-box{display:flex;align-items:center;gap:10px}
+    .user-chip{display:none;align-items:center;gap:8px;font-size:.84rem}
+    .user-chip img{width:28px;height:28px;border-radius:50%}
+    .btn{display:inline-flex;align-items:center;justify-content:center;min-height:40px;padding:0 14px;border:1px solid var(--border);border-radius:12px;background:transparent;color:var(--text);font:500 .86rem Vazirmatn,system-ui,sans-serif;cursor:pointer;white-space:nowrap}
+    .btn:hover{background:var(--surface)}
+    .btn-primary,.btn-primary:hover{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+    .btn-primary:hover{filter:brightness(1.08)}
+    .btn:disabled{opacity:.45;cursor:wait}
+    .btn:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+    main{flex:1;min-height:0;width:100%;max-width:800px;margin:0 auto;padding:0 16px calc(8px + env(safe-area-inset-bottom,0px));display:flex;flex-direction:column}
+    .chat{flex:1;min-height:0;overflow-y:auto;display:flex;flex-direction:column;gap:22px;padding:24px 0}
+    .msg{line-height:1.9;font-size:.96rem;white-space:pre-wrap;overflow-wrap:anywhere;unicode-bidi:plaintext}
+    .msg.user{align-self:flex-end;max-width:82%;padding:10px 16px;background:var(--surface);border-radius:18px}
+    .msg.ai{align-self:stretch;position:relative;min-height:32px;padding:2px 44px 0 0}
+    .msg.ai::before{content:"A";position:absolute;top:0;right:0;line-height:1}
+    .msg img{display:block;max-width:min(260px,100%);margin-top:8px;border-radius:12px}
+    .composer{border:1px solid var(--border);border-radius:22px;padding:8px;background:var(--bg);box-shadow:0 6px 24px rgba(15,23,42,.08)}
+    .composer:focus-within{border-color:var(--accent)}
+    .preview-row{display:none;align-items:center;gap:10px;margin-bottom:8px;padding:8px;border-radius:14px;background:var(--surface);font-size:.82rem}
+    .preview-row img{width:44px;height:44px;object-fit:cover;border-radius:8px}
+    #previewName{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+    .input-row{display:flex;align-items:flex-end;gap:8px}
+    textarea{flex:1;min-width:0;min-height:40px;max-height:160px;field-sizing:content;resize:none;border:0;outline:0;background:transparent;color:var(--text);font:400 1rem/1.7 Vazirmatn,system-ui,sans-serif;padding:6px 8px}
+    textarea::placeholder{color:var(--muted)}
+    .status{min-height:22px;padding:4px 10px 0;text-align:center;font-size:.76rem;color:var(--muted)}
+    .status.err{color:var(--danger)}
+    .status.ok{color:var(--ok)}
+    .layout{flex:1;min-height:0;display:flex}
+    aside{width:264px;flex:none;display:flex;flex-direction:column;gap:8px;padding:12px;background:var(--surface);border-inline-end:1px solid var(--border)}
+    aside h2{margin:10px 8px 0;font-size:.8rem;font-weight:500;color:var(--muted)}
+    #historyList{flex:1;overflow-y:auto;display:flex;flex-direction:column;gap:2px}
+    .item{display:flex;flex:none;align-items:center;border-radius:10px}
+    .item.active,.item:hover{background:var(--bg)}
+    .item button{border:0;background:none;color:inherit;font:inherit;font-size:.86rem;cursor:pointer;padding:9px 10px}
+    .item .open-chat{flex:1;min-width:0;text-align:start;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+    .item .del{color:var(--muted)}
+    .empty{padding:8px;font-size:.8rem;color:var(--muted)}
+    .icon-btn{width:40px;height:40px;padding:0;border-radius:50%;flex:none}
+    #menuBtn{display:none}
+    .composer{border-radius:26px;padding:10px}
+    .composer:focus-within{box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 22%,transparent)}
+    textarea{display:block;width:100%;min-height:44px;padding:6px 10px}
+    .actions{display:flex;justify-content:space-between;align-items:center}
+    .btn{transition:background .15s,transform .1s}
+    .btn:active{transform:scale(.95)}
+    @media (max-width:760px){
+      #menuBtn{display:inline-flex}
+      aside{position:fixed;inset:0 0 0 auto;z-index:20;visibility:hidden;transform:translateX(100%);transition:.2s;padding-bottom:calc(12px + env(safe-area-inset-bottom,0px))}
+      aside.open{visibility:visible;transform:none;box-shadow:0 0 0 100vmax rgba(0,0,0,.45)}
+      .badge,#userName{display:none}
     }
-    * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      font-family: Vazirmatn, system-ui, -apple-system, sans-serif;
-      background:
-        radial-gradient(900px 500px at 85% -10%, rgba(99, 102, 241, 0.22), transparent 60%),
-        radial-gradient(700px 450px at 10% 10%, rgba(34, 211, 238, 0.12), transparent 55%),
-        var(--bg);
-      color: var(--text);
-      min-height: 100dvh;
-      display: flex;
-      flex-direction: column;
-    }
-    header {
-      position: sticky;
-      top: 0;
-      z-index: 10;
-      backdrop-filter: blur(14px);
-      background: rgba(11, 15, 25, 0.78);
-      border-bottom: 1px solid var(--border);
-      padding: 12px 18px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-    }
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      font-weight: 700;
-      font-size: 1.05rem;
-    }
-    .logo {
-      width: 34px;
-      height: 34px;
-      border-radius: 10px;
-      background: linear-gradient(135deg, var(--accent), var(--accent-2));
-      display: grid;
-      place-items: center;
-      color: #07101f;
-      font-weight: 900;
-    }
-    .badge {
-      font-size: 0.72rem;
-      padding: 3px 8px;
-      border-radius: 999px;
-      background: rgba(16, 185, 129, 0.14);
-      color: #6ee7b7;
-      border: 1px solid rgba(16, 185, 129, 0.28);
-    }
-    .auth-box {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
-    .user-chip {
-      display: none;
-      align-items: center;
-      gap: 8px;
-      background: var(--panel);
-      border: 1px solid var(--border);
-      padding: 5px 10px;
-      border-radius: 999px;
-      font-size: 0.82rem;
-    }
-    .user-chip img {
-      width: 24px;
-      height: 24px;
-      border-radius: 50%;
-    }
-    .btn {
-      background: var(--panel-2);
-      color: var(--text);
-      border: 1px solid var(--border);
-      padding: 8px 12px;
-      border-radius: 10px;
-      cursor: pointer;
-      font-size: 0.84rem;
-    }
-    .btn:hover { border-color: rgba(255, 255, 255, 0.22); }
-    .btn-primary {
-      background: linear-gradient(135deg, var(--accent), #4f46e5);
-      border: none;
-      font-weight: 600;
-    }
-    main {
-      flex: 1;
-      width: 100%;
-      max-width: 920px;
-      margin: 0 auto;
-      padding: 18px 14px 24px;
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
-    }
-    .chat {
-      flex: 1;
-      background: rgba(18, 24, 39, 0.72);
-      border: 1px solid var(--border);
-      border-radius: 18px;
-      padding: 16px;
-      overflow-y: auto;
-      min-height: 58dvh;
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-    }
-    .msg {
-      max-width: 84%;
-      padding: 12px 14px;
-      border-radius: 14px;
-      line-height: 1.75;
-      white-space: pre-wrap;
-      word-break: break-word;
-      font-size: 0.94rem;
-    }
-    .msg.user {
-      align-self: flex-start;
-      background: linear-gradient(135deg, rgba(99, 102, 241, 0.28), rgba(79, 70, 229, 0.22));
-      border: 1px solid rgba(129, 140, 248, 0.35);
-    }
-    .msg.ai {
-      align-self: flex-end;
-      background: var(--panel-2);
-      border: 1px solid var(--border);
-    }
-    .msg img {
-      margin-top: 8px;
-      max-width: 240px;
-      border-radius: 10px;
-      display: block;
-    }
-    .composer {
-      background: var(--panel);
-      border: 1px solid var(--border);
-      border-radius: 18px;
-      padding: 10px;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-    .preview-row {
-      display: none;
-      align-items: center;
-      gap: 10px;
-      padding: 6px 10px;
-      border-radius: 12px;
-      background: var(--panel-2);
-      font-size: 0.82rem;
-    }
-    .preview-row img {
-      width: 44px;
-      height: 44px;
-      object-fit: cover;
-      border-radius: 8px;
-    }
-    .input-row {
-      display: flex;
-      gap: 8px;
-      align-items: flex-end;
-    }
-    textarea {
-      flex: 1;
-      resize: none;
-      min-height: 46px;
-      max-height: 160px;
-      background: transparent;
-      border: none;
-      color: var(--text);
-      font-family: inherit;
-      font-size: 0.95rem;
-      padding: 8px;
-      outline: none;
-    }
-    .status {
-      font-size: 0.8rem;
-      color: var(--muted);
-      min-height: 18px;
-      padding: 0 4px;
-    }
-    .status.err { color: var(--danger); }
-    .status.ok { color: var(--ok); }
   </style>
 </head>
 <body>
   <header>
     <div class="brand">
+      <button id="menuBtn" class="btn icon-btn" type="button" aria-label="گفتگوهای اخیر"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
       <div class="logo">A</div>
       <span>ApexAi</span>
       <span class="badge">نامحدود شخصی</span>
@@ -221,6 +86,12 @@
     </div>
   </header>
 
+  <div class="layout">
+  <aside id="sidebar">
+    <button id="newChatBtn" class="btn btn-primary" type="button">گفتگوی جدید</button>
+    <h2>گفتگوهای اخیر</h2>
+    <div id="historyList"></div>
+  </aside>
   <main>
     <section id="chat" class="chat">
       <div class="msg ai">سلام! بعد از ورود با جیمیل، هر سوالی یا عکسی (تا ۳ مگابایت) دوست داری بفرست.</div>
@@ -232,15 +103,16 @@
         <span id="previewName"></span>
         <button id="clearImgBtn" class="btn" type="button" style="margin-right:auto;">حذف عکس</button>
       </div>
-      <div class="input-row">
-        <label class="btn" for="fileInput" title="حداکثر ۳ مگابایت">📷 عکس</label>
+      <textarea id="promptInput" rows="1" placeholder="پیامت را بنویس..." aria-label="پیام"></textarea>
+      <div class="actions">
+        <label class="btn icon-btn" for="fileInput" title="افزودن عکس (حداکثر ۳ مگابایت)"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></label>
         <input id="fileInput" type="file" accept="image/*" hidden />
-        <textarea id="promptInput" placeholder="پیامت را بنویس..."></textarea>
-        <button id="sendBtn" class="btn btn-primary" type="submit">ارسال</button>
+        <button id="sendBtn" class="btn btn-primary icon-btn" type="submit" aria-label="ارسال"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
       </div>
-      <div id="status" class="status"></div>
     </form>
+    <div id="status" class="status"></div>
   </main>
+  </div>
 
   <script>
     const WORKER_URL = "https://shiny-silence-9aaf.solowayiq.workers.dev";
@@ -263,6 +135,62 @@
     const userName = document.getElementById("userName");
     const userAvatar = document.getElementById("userAvatar");
     const logoutBtn = document.getElementById("logoutBtn");
+
+    const historyList = document.getElementById("historyList");
+    const sidebar = document.getElementById("sidebar");
+    const welcomeHTML = chatEl.innerHTML;
+    let chats = [], current = null, storeKey = "";
+
+    function loadChats() {
+      const p = idToken ? decodeJwtPayload(idToken) : null;
+      storeKey = p ? `apex_chats_${p.sub}` : "";
+      try { chats = JSON.parse(localStorage.getItem(storeKey)) || []; } catch { chats = []; }
+      current = null;
+      render();
+    }
+
+    function saveChats() {
+      // عکس‌ها ذخیره نمی‌شوند تا حافظهٔ مرورگر پر نشود
+      try { if (storeKey) localStorage.setItem(storeKey, JSON.stringify(chats.slice(0, 30))); } catch {}
+    }
+
+    function render() {
+      chatEl.innerHTML = current ? "" : welcomeHTML;
+      current?.msgs.forEach(m => appendMessage(m.r, m.t));
+      historyList.innerHTML = chats.length ? "" : '<div class="empty">هنوز گفتگویی ندارید.</div>';
+      chats.forEach(c => {
+        const row = document.createElement("div");
+        row.className = c === current ? "item active" : "item";
+        const open = document.createElement("button");
+        open.className = "open-chat";
+        open.textContent = c.title;
+        open.onclick = () => { current = c; sidebar.classList.remove("open"); render(); };
+        const del = document.createElement("button");
+        del.className = "del";
+        del.textContent = "×";
+        del.setAttribute("aria-label", "حذف گفتگو");
+        del.onclick = () => {
+          if (!confirm("این گفتگو حذف شود؟")) return;
+          chats = chats.filter(x => x !== c);
+          if (current === c) current = null;
+          saveChats();
+          render();
+        };
+        row.append(open, del);
+        historyList.appendChild(row);
+      });
+    }
+
+    document.getElementById("newChatBtn").onclick = () => { current = null; sidebar.classList.remove("open"); render(); };
+    document.getElementById("menuBtn").onclick = () => sidebar.classList.toggle("open");
+    document.querySelector("main").addEventListener("click", () => sidebar.classList.remove("open"));
+    promptInput.addEventListener("keydown", (e) => {
+      // در دسکتاپ: Enter ارسال، Shift+Enter خط جدید
+      if (e.key === "Enter" && !e.shiftKey && !e.isComposing && matchMedia("(pointer:fine)").matches) {
+        e.preventDefault();
+        if (!sendBtn.disabled) sendBtn.click();
+      }
+    });
 
     function setStatus(msg, type = "") {
       statusEl.textContent = msg;
@@ -344,6 +272,7 @@
       sessionStorage.removeItem("apex_id_token");
       google.accounts.id.disableAutoSelect();
       applyAuthUI();
+      loadChats();
     });
 
     document.getElementById("composer").addEventListener("submit", async (e) => {
@@ -359,6 +288,16 @@
       }
 
       const payloadImage = selectedImage ? { mimeType: selectedImage.mimeType, base64: selectedImage.base64 } : null;
+      if (!current) {
+        current = { title: message.slice(0, 40) || "گفتگوی تصویری", msgs: [] };
+        chats.unshift(current);
+      }
+      const chat = current;
+      const reply = { r: "ai", t: "پاسخی دریافت نشد." };
+      chat.msgs.push({ r: "user", t: message || "📷 عکس" });
+      saveChats();
+      render();
+      chatEl.lastElementChild.remove();
       appendMessage("user", message, selectedImage?.dataUrl || "");
       promptInput.value = "";
       clearImage();
@@ -380,18 +319,24 @@
         if (!res.ok) {
           throw new Error(data.error || `خطای سرور (${res.status})`);
         }
-        thinkingEl.textContent = data.reply || "پاسخی دریافت نشد.";
+        reply.t = data.reply || "پاسخی دریافت نشد.";
+        thinkingEl.textContent = reply.t;
         setStatus("پاسخ دریافت شد.", "ok");
       } catch (err) {
-        thinkingEl.textContent = "خطا در دریافت پاسخ.";
+        reply.t = "خطا در دریافت پاسخ.";
+        thinkingEl.textContent = reply.t;
         setStatus(err.message || "Failed to fetch", "err");
       } finally {
         sendBtn.disabled = false;
+        chat.msgs.push(reply);
+        saveChats();
+        if (current === chat) render();
       }
     });
 
     window.addEventListener("load", () => {
       applyAuthUI();
+      loadChats();
       if (window.google?.accounts?.id) {
         google.accounts.id.initialize({
           client_id: GOOGLE_CLIENT_ID,
@@ -400,11 +345,12 @@
               idToken = resp.credential;
               sessionStorage.setItem("apex_id_token", idToken);
               applyAuthUI();
+              loadChats();
             }
           }
         });
         google.accounts.id.renderButton(document.getElementById("googleBtn"), {
-          theme: "filled_black",
+          theme: "outline",
           size: "medium",
           text: "signin_with"
         });
